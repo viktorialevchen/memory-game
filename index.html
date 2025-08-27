@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>игра по типо мемо</title>
+</head>
+<body>
+<style>
+    .body{
+     justify-content: end;
+     position: absolute;
+     width: 15rem;
+    }
+.img{
+    width: 94rem;
+    height: 45rem;
+}
+.h1{
+    margin-left: 34rem;
+    margin-top: -44rem;
+}
+.button{
+    background-color: rgb(62, 196, 152);
+    margin-left: 40rem;
+    cursor: pointer;
+    border-radius: 1rem;
+    height: 1.5rem;
+    color: white;
+}
+.zoo1{
+    width: 13rem;
+    height: 10rem;
+     margin-left: 15rem;
+}
+.zoo2{
+     width: 13rem;
+    height: 10rem;
+    margin-left: 10rem;
+    margin-top: 3rem;
+}
+.zoo3{
+     width: 13rem;
+    height: 10rem;
+    margin-left: 10rem;
+    margin-top: 3rem;
+}
+.zoo4{
+      width: 13rem;
+    height: 10rem;
+    margin-top: 3rem;
+    margin-left: 15rem;
+}
+.zoo5{
+     width: 13rem;
+    height: 10rem;
+    margin-left: 10rem;
+}
+.zoo6{
+    width: 13rem;
+    height: 10rem;
+    margin-left: 10rem;
+}
+.h2{
+    margin-left: 32rem;
+}
+</style>
+
+
+   <div>
+      <img class="img" src="https://images.techinsider.ru/upload/img_cache/6ed/6edff7f14895e2ab768028f330696666_ce_1283x855x0x23.jpg" alt="">
+      <h1 id="h1" class="h1">У тебя есть 3 попытки</h1>
+      <h2 class="h2">Запомни где стоит жираф  и найди его</h2>
+      <div>
+             <button id="button" class="button">Перемешать</button>
+
+
+      </div>
+      <img id="zoo1" class="zoo1"src="https://derbovezh.ru/upload/medialibrary/okhota-na-kosulyu1.jpg" alt="">
+      <img id="zoo2" class="zoo2" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Rothschild%27s_giraffe_%28Giraffa_camelopardalis_rothschildi%29_-_Murchison_Falls_National_Park.jpg/960px-Rothschild%27s_giraffe_%28Giraffa_camelopardalis_rothschildi%29_-_Murchison_Falls_National_Park.jpg" alt="">
+      <img id="zoo3" class="zoo3" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Cecil_the_lion_at_Hwange_National_Park_%284516560206%29.jpg/960px-Cecil_the_lion_at_Hwange_National_Park_%284516560206%29.jpg" alt="">
+
+
+      <div>
+        <img id="zoo4" class="zoo4" src="https://scientificrussia.ru/images/p/32qp-full.jpg" alt="">
+        <img id="zoo5" class="zoo5" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN6ScIjM2TCmkgKehVJs4zAr1aS0HdRdT1MQ&s" alt="">
+        <img id="zoo6" class="zoo6" src="https://i.bigenc.ru/resizer/resize?sign=NrYwaLzcIYZODBrqo70EYw&filename=vault/aee6b6c4a068d0d12c66ef19d573c45e.webp&width=1200" alt="">
+      </div>
+   </div>
+
+
+<script>
+document.getElementById('zoo1').onclick = function () {
+    alert("верно");
+};
+document.getElementById('zoo2').onclick = function () {
+    alert("не верно");
+};
+document.getElementById('zoo3').onclick = function () {
+    alert("не верно");
+};
+document.getElementById('zoo4').onclick = function () {
+    alert("не верно");
+};
+document.getElementById('zoo5').onclick = function () {
+    alert("не верно");
+};
+document.getElementById('zoo6').onclick = function () {
+    alert("не верно");
+};
+
+
+const button = document.getElementById('button');
+const images = [
+    document.getElementById('zoo1'),
+    document.getElementById('zoo2'),
+    document.getElementById('zoo3'),
+    document.getElementById('zoo4'),
+    document.getElementById('zoo5'),
+    document.getElementById('zoo6')
+];
+
+let correctImg = images[1];
+
+button.onclick = function() {
+    for (let i = images.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [images[i].src, images[j].src] = [images[j].src, images[i].src];
+    }
+
+    correctImg = images.find(img => img.src.includes('Rothschild%27s_giraffe'));
+    
+    images.forEach(img => {
+        img.style.filter = 'brightness(0%)';
+        img.style.cursor = 'pointer';
+    });
+};
+
+images.forEach(img => {
+    img.onclick = function() {
+        img.style.filter = 'none'; 
+if(img.id === 'zoo2') {
+    alert("верно");
+} else {
+    alert("не верно");
+    attempts--;
+}
+
+    };
+});
+  
+let attempts = 3; 
+const h1 = document.getElementById('h1');
+
+images.forEach(img => {
+    img.onclick = function() {
+        if (attempts <= 0) return;
+
+        img.style.filter = 'none';
+
+        if(img === correctImg) {
+            alert("верно");
+        } else {
+            alert("не верно");
+            attempts--;
+            h1.textContent = `У тебя есть ${attempts} попытки`;
+            if (attempts === 0) {
+                alert("Ты проиграл");
+            }
+        }
+    };
+});
+
+
+</script>
+</body>
+</html>
